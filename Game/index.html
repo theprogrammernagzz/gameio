@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>🐡 Fugu City Drive — Sakana AI × Three.js</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<canvas id="app"></canvas>
+
+<!-- Sakana AI brand badge -->
+<div id="brand-badge">
+  <span class="brand-fish">🐡</span>
+  <span class="brand-text">SAKANA<span class="brand-dot">.</span>AI</span>
+</div>
+
+<div id="help">
+  <b>FUGU CITY DRIVE</b> &nbsp;
+  <kbd>W</kbd>/<kbd>↑</kbd> gas &nbsp;
+  <kbd>S</kbd>/<kbd>↓</kbd> brake &nbsp;
+  <kbd>A</kbd><kbd>D</kbd> steer &nbsp;
+  <kbd>Space</kbd> handbrake &nbsp;
+  <kbd>N</kbd> day/night &nbsp;
+  <kbd>R</kbd> reset
+  <br><small>Drive to the glowing teal beacon to deliver. Each drop calls the AI dispatcher.</small>
+</div>
+
+<div id="hud">
+  <div id="speed">0<span>km/h</span></div>
+  <div id="gear">D</div>
+</div>
+
+<canvas id="map" width="190" height="190"></canvas>
+
+<div id="score-panel">
+  <div id="score-icon">📦</div>
+  <div id="score-info">
+    <div id="score-label">DELIVERIES</div>
+    <div id="score-count">0</div>
+  </div>
+</div>
+
+<div id="toast"><span>📦</span> Package delivered!</div>
+
+<!-- AI Dispatcher HUD -->
+<div id="ai-hud" class="hidden">
+  <div class="ai-hud-header">
+    <span class="ai-hud-dot"></span>
+    <span class="ai-hud-title">&#127897; DISPATCH HQ</span>
+    <span class="ai-hud-model">FUGU</span>
+  </div>
+  <div class="ai-hud-divider"></div>
+  <div id="ai-message"></div>
+  <div class="ai-hud-footer">powered by sakana.ai</div>
+</div>
+
+<!-- Settings button -->
+<button id="settings-btn" title="Configure Sakana Fugu API Key">⚙</button>
+
+<!-- Settings Modal -->
+<div id="settings-overlay" class="hidden"></div>
+<div id="settings-modal" class="hidden">
+  <div class="settings-header">
+    <span class="settings-fish">🐡</span>
+    <div>
+      <h3>Sakana Fugu API</h3>
+      <p class="settings-subtitle">AI Dispatcher Configuration</p>
+    </div>
+  </div>
+  <p class="settings-desc">Paste your Sakana Fugu API key below to enable the AI dispatcher. It's stored locally in your browser and never sent anywhere else.</p>
+  <label class="settings-label">API KEY</label>
+  <input type="password" id="api-key-input" placeholder="sk-..." autocomplete="off" />
+  <div class="settings-actions">
+    <button id="save-api-key">Save &amp; Enable</button>
+    <button id="close-settings" class="btn-secondary">Cancel</button>
+  </div>
+</div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/",
+    "cannon-es": "https://unpkg.com/cannon-es@0.20.0/dist/cannon-es.js"
+  }
+}
+</script>
+<script type="module" src="src/game.js"></script>
+</body>
+</html>

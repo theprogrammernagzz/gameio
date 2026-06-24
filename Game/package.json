@@ -1,0 +1,9 @@
+{
+  "name": "city-drive",
+  "version": "1.0.0",
+  "description": "3D city driving game (Three.js, vanilla ES modules)",
+  "type": "module",
+  "scripts": {
+    "start": "npx --yes serve -l 5173 ."
+  }
+}
